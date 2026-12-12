@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive even chain length $L$ with periodic boundary conditions, put $n_0=\\lfloor L/5\\rfloor$.",
+      "id": "periodic-domain",
+      "lean_fragment": "    ∀ (L : ℕ) (hL : 0 < L), Even L →\n      let site : Fin L → ℕ → Fin L :=\n        fun j k => ⟨(j.val + k) % L, Nat.mod_lt _ hL⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The computational basis consists of all up and down spin configurations on the cycle in which adjacent sites are never both up, including across the periodic boundary. The Hilbert space is over $\\mathbb C$.",
+      "id": "constrained-complex-space",
+      "lean_fragment": "      let Config := {s : Fin L → Bool // ∀ j, s j = true → s (site j 1) = false}\n      letI : Fintype Config := Fintype.ofFinite Config\n      let Vec := Config → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set the coupling $w_s=1$. For each site $j$, the local term of $H_3$ exchanges $\\uparrow\\downarrow\\uparrow$ and $\\downarrow\\uparrow\\downarrow$ on sites $j-1,j,j+1$ with matrix element one when both exterior sites $j-2,j+2$ are down, leaving the other spins unchanged. Sum these local terms over all sites.",
+      "id": "local-hamiltonian",
+      "lean_fragment": "      let triple : Config → Fin L → Bool × Bool × Bool :=\n        fun s j => (s.val (site j 1), s.val (site j 2), s.val (site j 3))\n      let flips : Fin L → Config → Config → Prop :=\n        fun j s t =>\n          s.val j = false ∧ t.val j = false ∧\n          s.val (site j 4) = false ∧ t.val (site j 4) = false ∧\n          ((triple s j = (true, false, true) ∧ triple t j = (false, true, false)) ∨\n           (triple s j = (false, true, false) ∧ triple t j = (true, false, true))) ∧\n          ∀ i : Fin L, i ≠ site j 1 → i ≠ site j 2 → i ≠ site j 3 → s.val i = t.val i\n      let H : Vec → Vec :=\n        fun ψ t =>\n          Finset.sum (Finset.univ : Finset (Fin L)) fun j =>\n            Finset.sum (Finset.univ : Finset Config) fun s =>\n              if flips j s t then ψ s else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To define those vectors, choose $n\\leq n_0$ distinct bubble centres, with both directed cyclic distances between any two centres at least five.",
+      "id": "centres-and-packing",
+      "lean_fragment": "      let separated : Finset (Fin L) → Prop :=\n        fun centers => centers.card ≤ L / 5 ∧\n          ∀ a ∈ centers, ∀ b ∈ centers, a ≠ b →\n            5 ≤ (if a.val < b.val then b.val - a.val else L + b.val - a.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At centre $j$ the three-site blocks are $X_{1,j}=\\lvert\\uparrow\\downarrow\\uparrow\\rangle$ and $X_{2,j}=\\lvert\\downarrow\\uparrow\\downarrow\\rangle$, on sites $j-1,j,j+1$. Put either $X_j=(X_{1,j}+X_{2,j})/\\sqrt{2}$ or $Y_j=(X_{1,j}-X_{2,j})/\\sqrt{2}$ at each centre and put down spins on every site outside the blocks.",
+      "id": "block-vectors",
+      "lean_fragment": "      let upSpins : Finset (Fin L) → Finset (Fin L) → Fin L → Bool :=\n        fun centers middle i =>\n          decide (i ∈ middle ∨ ∃ j ∈ centers, j ∉ middle ∧\n            (i = site j (L - 1) ∨ i = site j 1))\n      let bubble : Finset (Fin L) → Finset (Fin L) → Vec :=\n        fun centers plus s =>\n          Finset.sum centers.powerset fun middle =>\n            if s.val = upSpins centers middle then\n              (-1 : ℂ) ^ (middle \\ plus).card\n            else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The energy is $E=n_X-n_Y$, where $n_X+n_Y=n$.",
+      "id": "bubble-energy",
+      "lean_fragment": "        let bubbles : Set Vec := {ψ | ∃ centers plus : Finset (Fin L),\n          separated centers ∧ plus ⊆ centers ∧\n          2 * (plus.card : ℤ) - (centers.card : ℤ) = E ∧ ψ = bubble centers plus}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty choice gives the all-down vector at energy zero.",
+      "id": "vacuum",
+      "lean_fragment": "      let upSpins : Finset (Fin L) → Finset (Fin L) → Fin L → Bool :=\n        fun centers middle i =>\n          decide (i ∈ middle ∨ ∃ j ∈ centers, j ∉ middle ∧\n            (i = site j (L - 1) ∨ i = site j 1))\n      let bubble : Finset (Fin L) → Finset (Fin L) → Vec :=\n        fun centers plus s =>\n          Finset.sum centers.powerset fun middle =>\n            if s.val = upSpins centers middle then\n              (-1 : ℂ) ^ (middle \\ plus).card\n            else 0\n      let bound : ℤ := ((L / 5 : ℕ) : ℤ)\n      ∀ E : ℤ, (E = bound ∨ E = -bound) →\n        let bubbles : Set Vec := {ψ | ∃ centers plus : Finset (Fin L),\n          separated centers ∧ plus ⊆ centers ∧\n          2 * (plus.card : ℤ) - (centers.card : ℤ) = E ∧ ψ = bubble centers plus}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $E\\in\\{n_0,-n_0\\}$, the entire $E$-eigenspace is the complex linear span of the bubble eigenstates with energy $E$.",
+      "id": "extremal-eigenspace-equality",
+      "lean_fragment": "      let bound : ℤ := ((L / 5 : ℕ) : ℤ)\n      ∀ E : ℤ, (E = bound ∨ E = -bound) →\n        let bubbles : Set Vec := {ψ | ∃ centers plus : Finset (Fin L),\n          separated centers ∧ plus ⊆ centers ∧\n          2 * (plus.card : ℤ) - (centers.card : ℤ) = E ∧ ψ = bubble centers plus}\n        {ψ : Vec | H ψ = (E : ℂ) • ψ} = (Submodule.span ℂ bubbles : Set Vec)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-29d4fa331be99b12116652e69afe5b566ef76aea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses the signed spectral completeness conjecture as equality of complex spaces. On a twelve-site ring, the zero-momentum dispersing states show that completeness fails at both signed energies.",
+      "credit": "Bhaskar Mukherjee, Debasish Banerjee, K. Sengupta and Arnab Sen posed the conjecture in Section Three and derived the dispersing family in Section Four. The manuscript explains its twelve-site specialization and the coefficient argument that excludes both vectors from the bubble spans.",
+      "motivation": "The question asks whether the localized bubble states account for every eigenvector at each of the two energies of greatest bubble magnitude in the full constrained periodic chain.",
+      "statement": "Mukherjee, Banerjee, Sengupta and Sen conjectured the following for the full constrained Hilbert space of their Hamiltonian $H_3$. For every positive even chain length $L$ with periodic boundary conditions, put $n_0=\\lfloor L/5\\rfloor$. For each $E\\in\\{n_0,-n_0\\}$, the entire $E$-eigenspace is the complex linear span of the bubble eigenstates with energy $E$.\n\nTo define those vectors, choose $n\\leq n_0$ distinct bubble centres, with both directed cyclic distances between any two centres at least five. At centre $j$ the three-site blocks are $X_{1,j}=\\lvert\\uparrow\\downarrow\\uparrow\\rangle$ and $X_{2,j}=\\lvert\\downarrow\\uparrow\\downarrow\\rangle$, on sites $j-1,j,j+1$. Put either $X_j=(X_{1,j}+X_{2,j})/\\sqrt{2}$ or $Y_j=(X_{1,j}-X_{2,j})/\\sqrt{2}$ at each centre and put down spins on every site outside the blocks. The energy is $E=n_X-n_Y$, where $n_X+n_Y=n$. The empty choice gives the all-down vector at energy zero.\n\nThe conjecture has an exact counterexample at $L=12$. With sites numbered modulo twelve, let $A_j$ and $B_j$ be the basis configurations with up-spin sets $\\{j,j+3\\}$ and $\\{j,j+2,j+4\\}$, respectively. The local flip rule gives $H_3 A_j=B_{j-1}+B_j$ and $H_3 B_j=A_j+A_{j+1}$. Thus $\\sum_j(A_j\\pm B_j)$ has energy $\\pm2$, which is the claimed extremal bubble energy in absolute value. Every bubble vector at either energy has two centres. A two-centre bubble can have a basis configuration with only two up spins only when both blocks use their single-up component, in which case the two up spins sit at the separated centres. The coefficient at $A_0$ therefore vanishes throughout the bubble span, whereas it is one in each displayed eigenvector.",
+      "title": "Bubble eigenstate completeness at the maximum bubble energy"
+    },
+    "zh": {
+      "contribution": "冻结命题把两种符号下的谱完备性写成复线性空间的等式。十二站点环上的零动量色散态给出两个符号下完备性都失败的反例。",
+      "credit": "Bhaskar Mukherjee、Debasish Banerjee、K. Sengupta 和 Arnab Sen 在第三节提出猜想，在第四节推导色散态族。冻结稿说明如何特化到十二站点环，并用基矢系数排除两个色散态属于各自气泡张成空间的可能。",
+      "motivation": "这道题询问在完整的受约束周期链上，局域气泡态是否在最大气泡能量绝对值所对应的两个能量处分别张成整个本征空间。",
+      "statement": "Bhaskar Mukherjee、Debasish Banerjee、K. Sengupta 和 Arnab Sen 对其哈密顿量 $H_3$ 在整个受约束希尔伯特空间上的谱提出了如下猜想。对每个正偶数链长 $L$，取周期边界条件，令 $n_0=\\lfloor L/5\\rfloor$。对每个 $E\\in\\{n_0,-n_0\\}$，能量为 $E$ 的气泡本征态的复线性张成空间等于完整的能量 $E$ 本征空间。\n\n构造气泡态时，选取 $n\\leq n_0$ 个不同的中心，任意两个中心沿环两个方向的距离均至少为五。中心 $j$ 处的三站点构件为 $X_{1,j}=\\lvert\\uparrow\\downarrow\\uparrow\\rangle$ 与 $X_{2,j}=\\lvert\\downarrow\\uparrow\\downarrow\\rangle$，占据站点 $j-1,j,j+1$。每个中心放置 $X_j=(X_{1,j}+X_{2,j})/\\sqrt{2}$ 或 $Y_j=(X_{1,j}-X_{2,j})/\\sqrt{2}$，构件以外的站点全部取下自旋。能量为 $E=n_X-n_Y$，其中 $n_X+n_Y=n$。空配置给出零能量的全下自旋态。\n\n链长 $L=12$ 给出精确反例。站点按模十二编号。令 $A_j$ 和 $B_j$ 分别为上自旋站点集合为 $\\{j,j+3\\}$ 和 $\\{j,j+2,j+4\\}$ 的基矢。局部翻转规则给出 $H_3 A_j=B_{j-1}+B_j$ 和 $H_3 B_j=A_j+A_{j+1}$。因此 $\\sum_j(A_j\\pm B_j)$ 的能量为 $\\pm2$，其绝对值正是猜想中的最大气泡能量。任一符号所对应的气泡态都有两个中心。两中心气泡的展开项如果只有两个上自旋，两块就都必须取单上自旋分量，因而这两个上自旋位于至少相隔五站的中心。于是气泡张成空间在 $A_0$ 处的系数恒为零，而上述两个本征矢在该处的系数均为一。",
+      "title": "最大气泡能量处的本征空间完备性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232257-EB81-BubbleEigenstateCompletenessAtMaximumBubbleEnergy",
+  "review_scope": {
+    "boundary_cases": "The distance test includes wraparound, the empty centre set produces the vacuum, and the positive and negative energy choices agree when the packing bound is zero.",
+    "correspondence": {
+      "conclusion": "At each extremal signed integer energy the full eigenspace equals the complex span of the matching bubble generators.",
+      "correspondence": "The two exterior projections become down-spin tests. A subset selects each single-up component, while the complement of the plus labels supplies the minus signs. Dropping nonzero normalization factors preserves the span.",
+      "definitions": "The full constrained computational basis, unit local flips, separated bubble centres, two signed local combinations and additive energies correspond to Sections Two and Three.",
+      "hypotheses": "Use positive even lengths, cyclic indexing, no adjacent up spins, unit coupling and the full complex vector space of the constrained basis.",
+      "reviewer": "site-review-Muk7-7lL3OabDcdsvpVBypOS9o9MDXPXVU7JNwMv-rA",
+      "scope": "Table One motivates the universal conjecture. The explanatory counterexample specializes the separate dispersing state construction in Section Four to twelve sites.",
+      "source_statement": "The conjecture beside Table One in Section Three concerns all positive even periodic lengths and both extremal signed bubble energies."
+    },
+    "dependencies": "The frozen declaration uses Mathlib for finite sets, the complex coordinate space and linear span. Its physical definitions come from the fixed version of the original article.",
+    "domains": "The physical lengths are positive even natural numbers. The site labels are cyclic, the energies are signed integers and the coefficient field is complex.",
+    "nonvacuity": "The vacuum and the permitted separated two-centre placements give nonzero generators. At length twelve the dispersing vectors give strict failure of the eigenspace inclusion in the bubble span at both signed energies.",
+    "preparer": "site-publication-29d4fa331be99b12116652e69afe5b566ef76aea",
+    "reviewer": "site-review-Muk7-7lL3OabDcdsvpVBypOS9o9MDXPXVU7JNwMv-rA",
+    "source_sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249",
+    "target_digest": "82b0a108e9b716de6cd03f1ab8e45f637860d3633ed5fcb61b748d9693c1f780"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bhaskar Mukherjee",
+      "Debasish Banerjee",
+      "K. Sengupta",
+      "Arnab Sen"
+    ],
+    "locator": "Section Three, page seven, the conjecture beside Table One. Section Four, page eight, Equations Four dot One through Four dot Four. Their zero-momentum eigenstates on the twelve-site ring refute the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Bhaskar Mukherjee, Debasish Banerjee, K. Sengupta and Arnab Sen proposed the conjecture and derived the dispersing eigenstates. The zero-momentum specialization on a twelve-site periodic ring gives energies of plus and minus two. The separated-centre construction in Section Three excludes those states from the bubble span.",
+    "revision": "29d4fa331be99b12116652e69afe5b566ef76aea",
+    "sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249"
+  },
+  "source_digest": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249",
+  "sources": {
+    "README.md": {
+      "sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (L : ℕ) (hL : 0 < L), Even L →\n      let site : Fin L → ℕ → Fin L :=\n        fun j k => ⟨(j.val + k) % L, Nat.mod_lt _ hL⟩\n      let Config := {s : Fin L → Bool // ∀ j, s j = true → s (site j 1) = false}\n      letI : Fintype Config := Fintype.ofFinite Config\n      let Vec := Config → ℂ\n      let triple : Config → Fin L → Bool × Bool × Bool :=\n        fun s j => (s.val (site j 1), s.val (site j 2), s.val (site j 3))\n      let flips : Fin L → Config → Config → Prop :=\n        fun j s t =>\n          s.val j = false ∧ t.val j = false ∧\n          s.val (site j 4) = false ∧ t.val (site j 4) = false ∧\n          ((triple s j = (true, false, true) ∧ triple t j = (false, true, false)) ∨\n           (triple s j = (false, true, false) ∧ triple t j = (true, false, true))) ∧\n          ∀ i : Fin L, i ≠ site j 1 → i ≠ site j 2 → i ≠ site j 3 → s.val i = t.val i\n      let H : Vec → Vec :=\n        fun ψ t =>\n          Finset.sum (Finset.univ : Finset (Fin L)) fun j =>\n            Finset.sum (Finset.univ : Finset Config) fun s =>\n              if flips j s t then ψ s else 0\n      let separated : Finset (Fin L) → Prop :=\n        fun centers => centers.card ≤ L / 5 ∧\n          ∀ a ∈ centers, ∀ b ∈ centers, a ≠ b →\n            5 ≤ (if a.val < b.val then b.val - a.val else L + b.val - a.val)\n      let upSpins : Finset (Fin L) → Finset (Fin L) → Fin L → Bool :=\n        fun centers middle i =>\n          decide (i ∈ middle ∨ ∃ j ∈ centers, j ∉ middle ∧\n            (i = site j (L - 1) ∨ i = site j 1))\n      let bubble : Finset (Fin L) → Finset (Fin L) → Vec :=\n        fun centers plus s =>\n          Finset.sum centers.powerset fun middle =>\n            if s.val = upSpins centers middle then\n              (-1 : ℂ) ^ (middle \\ plus).card\n            else 0\n      let bound : ℤ := ((L / 5 : ℕ) : ℤ)\n      ∀ E : ℤ, (E = bound ∨ E = -bound) →\n        let bubbles : Set Vec := {ψ | ∃ centers plus : Finset (Fin L),\n          separated centers ∧ plus ⊆ centers ∧\n          2 * (plus.card : ℤ) - (centers.card : ℤ) = E ∧ ψ = bubble centers plus}\n        {ψ : Vec | H ψ = (E : ℂ) • ψ} = (Submodule.span ℂ bubbles : Set Vec)\n",
+    "state": "preparing",
+    "target_digest": "82b0a108e9b716de6cd03f1ab8e45f637860d3633ed5fcb61b748d9693c1f780"
+  },
+  "target_id": "proposition"
+}
