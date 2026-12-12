@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Mukherjee, Banerjee, Sengupta and Sen conjectured the following for the full constrained Hilbert space of their Hamiltonian $H_3$. For every positive even chain length $L$ with periodic boundary conditions, put $n_0=\\lfloor L/5\\rfloor$. For each $E\\in\\{n_0,-n_0\\}$, the entire $E$-eigenspace is the complex linear span of the bubble eigenstates with energy $E$.\n\nTo define those vectors, choose $n\\leq n_0$ distinct bubble centres, with both directed cyclic distances between any two centres at least five. At centre $j$ the three-site blocks are $X_{1,j}=\\lvert\\uparrow\\downarrow\\uparrow\\rangle$ and $X_{2,j}=\\lvert\\downarrow\\uparrow\\downarrow\\rangle$, on sites $j-1,j,j+1$. Put either $X_j=(X_{1,j}+X_{2,j})/\\sqrt{2}$ or $Y_j=(X_{1,j}-X_{2,j})/\\sqrt{2}$ at each centre and put down spins on every site outside the blocks. The energy is $E=n_X-n_Y$, where $n_X+n_Y=n$. The empty choice gives the all-down vector at energy zero.\n\nThe conjecture has an exact counterexample at $L=12$. With sites numbered modulo twelve, let $A_j$ and $B_j$ be the basis configurations with up-spin sets $\\{j,j+3\\}$ and $\\{j,j+2,j+4\\}$, respectively. The local flip rule gives $H_3 A_j=B_{j-1}+B_j$ and $H_3 B_j=A_j+A_{j+1}$. Thus $\\sum_j(A_j\\pm B_j)$ has energy $\\pm2$, which is the claimed extremal bubble energy in absolute value. Every bubble vector at either energy has two centres. A two-centre bubble can have a basis configuration with only two up spins only when both blocks use their single-up component, in which case the two up spins sit at the separated centres. The coefficient at $A_0$ therefore vanishes throughout the bubble span, whereas it is one in each displayed eigenvector.",
@@ -31,11 +31,11 @@
           "K. Sengupta",
           "Arnab Sen"
         ],
-        "locator": "Section Three, page seven, the conjecture in the exact diagonalization comparison beside Table One. Section Two, page three, Equation Two dot One. Section Three, page six, Equations Three dot One through Three dot Five and the stated packing bound.",
+        "locator": "Section Three, page seven, the conjecture beside Table One. Section Four, page eight, Equations Four dot One through Four dot Four. Their zero-momentum eigenstates on the twelve-site ring refute the conjecture.",
         "path": "README.md",
-        "prior_credit": "Bhaskar Mukherjee, Debasish Banerjee, K. Sengupta and Arnab Sen posed the conjecture and constructed the dispersing eigenstates used in the counterexample. The counterexample follows by specializing their construction to zero momentum on a twelve-site ring and checking the local flips.",
-        "revision": "8b038b11205311edadeb0b7e9ce5d5f14f4cdc57",
-        "sha256": "caf33c5b251b965e7c6dc364982e399feb259962c21b552950c2c5129f102324"
+        "prior_credit": "Bhaskar Mukherjee, Debasish Banerjee, K. Sengupta and Arnab Sen proposed the conjecture and derived the dispersing eigenstates. The zero-momentum specialization on a twelve-site periodic ring gives energies of plus and minus two. The separated-centre construction in Section Three excludes those states from the bubble span.",
+        "revision": "29d4fa331be99b12116652e69afe5b566ef76aea",
+        "sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249"
       },
       "state": "preparing",
       "target_digest": "82b0a108e9b716de6cd03f1ab8e45f637860d3633ed5fcb61b748d9693c1f780"
