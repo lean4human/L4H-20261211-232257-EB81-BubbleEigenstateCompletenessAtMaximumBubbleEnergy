@@ -24,6 +24,30 @@
           "value": "该猜想询问显式构造的气泡态是否给出了最大气泡能量绝对值所对应两个能量处的全部谱简并度。十二站点环的零动量色散态给出气泡态不完备的精确反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The distance test includes wraparound, the empty centre set produces the vacuum, and the positive and negative energy choices agree when the packing bound is zero.",
+        "correspondence": {
+          "conclusion": "At each extremal signed integer energy the full eigenspace equals the complex span of the matching bubble generators.",
+          "correspondence": "The two exterior projections become down-spin tests. A subset selects each single-up component, while the complement of the plus labels supplies the minus signs. Dropping nonzero normalization factors preserves the span.",
+          "definitions": "The full constrained computational basis, unit local flips, separated bubble centres, two signed local combinations and additive energies correspond to Sections Two and Three.",
+          "hypotheses": "Use positive even lengths, cyclic indexing, no adjacent up spins, unit coupling and the full complex vector space of the constrained basis.",
+          "reviewer": "site-review-Muk7-7lL3OabDcdsvpVBypOS9o9MDXPXVU7JNwMv-rA",
+          "scope": "Table One motivates the universal conjecture. The explanatory counterexample specializes the separate dispersing state construction in Section Four to twelve sites.",
+          "source_statement": "The conjecture beside Table One in Section Three concerns all positive even periodic lengths and both extremal signed bubble energies."
+        },
+        "dependencies": "The frozen declaration uses Mathlib for finite sets, the complex coordinate space and linear span. Its physical definitions come from the fixed version of the original article.",
+        "domains": "The physical lengths are positive even natural numbers. The site labels are cyclic, the energies are signed integers and the coefficient field is complex.",
+        "evidence": {
+          "audit_sha256": "5cc26f151d61af1a023dad4a88d74b9caf31d147ec11e6946cec711b895a5118",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1c8ef25a1e9cef337ab0e076f901fff9c38199db3a67577f1e27e92ead956ee"
+        },
+        "nonvacuity": "The vacuum and the permitted separated two-centre placements give nonzero generators. At length twelve the dispersing vectors give strict failure of the eigenspace inclusion in the bubble span at both signed energies.",
+        "preparer": "site-publication-29d4fa331be99b12116652e69afe5b566ef76aea",
+        "reviewer": "site-review-Muk7-7lL3OabDcdsvpVBypOS9o9MDXPXVU7JNwMv-rA",
+        "source_sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249",
+        "target_digest": "82b0a108e9b716de6cd03f1ab8e45f637860d3633ed5fcb61b748d9693c1f780"
+      },
       "source": {
         "authors": [
           "Bhaskar Mukherjee",
@@ -37,7 +61,7 @@
         "revision": "29d4fa331be99b12116652e69afe5b566ef76aea",
         "sha256": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82b0a108e9b716de6cd03f1ab8e45f637860d3633ed5fcb61b748d9693c1f780"
     }
   }
