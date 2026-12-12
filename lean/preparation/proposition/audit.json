@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero is excluded. Positive even lengths below the first bubble threshold are retained.",
+      "clause": "periodic-domain",
+      "conclusion": "The conjecture ranges over the allowed finite periodic chains in the model.",
+      "definitions": "Adding a site offset and reducing modulo the chain length implements the periodic identification.",
+      "dependencies": "The cyclic index uses the natural remainder and its bound under a positive modulus.",
+      "hypotheses": "Positivity supplies the remainder bound and evenness is the physical restriction stated in Section Two.",
+      "nonvacuity": "The tested lengths sixteen, eighteen and twenty are instances, as is the twelve-site example.",
+      "quantifiers": "The declaration takes every natural chain length with positive length and an evenness proof.",
+      "scope_and_credit": "Section Two specifies the chain convention and the four authors say any length in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wraparound uses the same successor map at the boundary as it does at every other site.",
+      "clause": "constrained-complex-space",
+      "conclusion": "The coordinate space contains every constrained configuration and allows arbitrary complex superpositions.",
+      "definitions": "The Boolean subtype indexes the compatible computational basis and each vector has complex coefficients.",
+      "dependencies": "The finite basis follows from Boolean functions on a finite set, and the scalar domain is complex.",
+      "hypotheses": "A true site requires its successor to be false, including the last site and first site pair.",
+      "nonvacuity": "The all-down basis configuration exists at every permitted length, so the basis is inhabited.",
+      "quantifiers": "The adjacency implication is required at each site of the cycle for every basis configuration.",
+      "scope_and_credit": "Section Two specifies the constrained Hilbert space. Section Three compares it without a symmetry restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All five offsets are cyclic. At length four the two exterior positions coincide and the same down condition applies.",
+      "clause": "local-hamiltonian",
+      "conclusion": "The two listed transitions exchange the original spin triples with unit matrix element in each direction.",
+      "definitions": "The local predicate starts at the left exterior site, so its offsets one through three are the original central triple.",
+      "dependencies": "The coordinate formula uses two finite sums and unit entries, as prescribed by the Hermitian conjugate term and the chosen units.",
+      "hypotheses": "Both exterior spins are down and the two configurations coincide at every site outside the triple.",
+      "nonvacuity": "At length twelve an isolated up spin can flip into the two-endpoint block, so the predicate is realized.",
+      "quantifiers": "The Hamiltonian sums over every periodic shift and every input configuration for a given output coordinate.",
+      "scope_and_credit": "Equation Two dot One and its surrounding text supply the local rule and energy convention used in the declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no centres the pairwise condition is vacuous. With a single centre the count bound still controls admissibility.",
+      "clause": "centres-and-packing",
+      "conclusion": "The allowed set has at most the floor of one fifth of the chain length as in Section Three.",
+      "definitions": "Increasing labels give an ordinary difference and wraparound adds the full chain length before subtracting.",
+      "dependencies": "The definition uses only cardinality, finite site labels and natural arithmetic on the cycle.",
+      "hypotheses": "A finite set enforces distinct centres. Five steps between centres leave at least two down sites between three-site blocks.",
+      "nonvacuity": "Two centres at zero and five at length twelve have directed distances of five and seven and meet the bound.",
+      "quantifiers": "Each ordered pair of distinct members of the centre set satisfies the cyclic distance inequality.",
+      "scope_and_credit": "Section Three derives the minimum background gap and the packing bound from the same bubble construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty centre set normalization multiplies the expanded vector by a nonzero common factor.",
+      "clause": "block-vectors",
+      "conclusion": "Only minus-labelled centres in the single-up subset contribute a sign, which expands the displayed sum and difference.",
+      "definitions": "A chosen centre contributes a single up spin. Other centres contribute their two adjacent endpoints.",
+      "dependencies": "Expansion uses the finite powerset, complex coefficients and the coordinate indicator of each spin pattern.",
+      "hypotheses": "The centre spacing keeps these three-site supports disjoint and all unlisted sites are down.",
+      "nonvacuity": "A single plus-labelled centre yields the two configurations with coefficient one. A minus-labelled centre changes the second sign.",
+      "quantifiers": "The expansion ranges over every subset of centres selecting the single-up component.",
+      "scope_and_credit": "Equations Three dot One and Three dot Five provide the two patterns and signs, with normalization irrelevant to their span.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the energy equals either signed packing bound and the bound is positive, all centres have the same sign and their total is the bound.",
+      "clause": "bubble-energy",
+      "conclusion": "Twice the plus count minus the total is the signed difference of plus and minus counts.",
+      "definitions": "The plus subset counts the X labels and its complement among the centres counts the Y labels.",
+      "dependencies": "The integer subtraction in the target preserves negative energies and the powerset expansion supplies the corresponding vectors.",
+      "hypotheses": "Labels are attached only to admissible centres, so each centre contributes exactly one local eigenvalue.",
+      "nonvacuity": "A single centre can supply either unit energy by choosing its sign, and the empty set supplies zero.",
+      "quantifiers": "The labels of any selected family of centres range over the subsets of that family.",
+      "scope_and_credit": "Section Three gives the additive eigenvalue after Equation Three dot Five, using one local sign per centre.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive chain length below five the packing bound is zero and the empty choice is the only bubble placement.",
+      "clause": "vacuum",
+      "conclusion": "The all-down vector belongs to the zero-energy bubble family, and the local Hamiltonian annihilates it.",
+      "definitions": "With no centres the constructed spin predicate is everywhere false, so the corresponding basis vector is all down.",
+      "dependencies": "This case uses the standard empty finite set, the singleton powerset of that set and the same coordinate expansion.",
+      "hypotheses": "The empty powerset contribution has sign one, while both cardinalities in the energy condition are zero.",
+      "nonvacuity": "The coefficient of the all-down basis vector is one, so the vacuum generator is nonzero.",
+      "quantifiers": "The centre set, its plus subset and the selected middle subset may all be empty.",
+      "scope_and_credit": "The opening of Section Three treats the all-down configuration as the inert background and an eigenstate of energy zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the packing bound is zero the two signed cases coincide, and there is a single equality at energy zero.",
+      "clause": "extremal-eigenspace-equality",
+      "conclusion": "The equality expresses both inclusions. The original conjecture contributes completeness because the bubble construction already gives eigenvectors.",
+      "definitions": "The left set consists of all vectors satisfying the Hamiltonian eigenvector equation, with the zero vector included as in any eigenspace.",
+      "dependencies": "The equality uses the complex span in the finite coordinate space and the same scalar energy on the full eigenvector equation.",
+      "hypotheses": "The right set spans exactly the generators whose admissible centre and label data realize the same energy.",
+      "nonvacuity": "At length twelve both signed cases are realized, and the zero-momentum vectors exhibit strict failure of the completeness inclusion.",
+      "quantifiers": "For every permitted length and every integer energy equal to the bound or its negative, the equality is asserted separately.",
+      "scope_and_credit": "The four original authors posed the positive equality in Section Three. Their Section Four construction at zero momentum supplies the dispersing vectors used in the written disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1c8ef25a1e9cef337ab0e076f901fff9c38199db3a67577f1e27e92ead956ee",
+  "repository": "lean4human/L4H-20261211-232257-EB81-BubbleEigenstateCompletenessAtMaximumBubbleEnergy",
+  "reviewer_operation": "site-review-Muk7-7lL3OabDcdsvpVBypOS9o9MDXPXVU7JNwMv-rA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact statement beside Table One in Section Three uses the full constrained space of Section Two, with no symmetry-sector restriction. The clauses account for periodic positive even lengths, the unit local Hamiltonian, the complete bubble family including the vacuum, the energy rule, and the two signed eigenspace comparisons. The manuscript also explains the written counterexample obtained from Section Four, while the Lean proposition expresses the original conjecture to be refuted.",
+  "source_digest": "59ae96f139a36583543948b4b76abe2752864648cacbb13e546afaf4cc467249",
+  "target_id": "proposition"
+}
